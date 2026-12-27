@@ -93,6 +93,7 @@ h3 { font-size: clamp(23px, 2.2vw, 32px); font-stretch: 110%; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .affiche { overflow: clip; }
 .affiche-image { position: relative; }
+/* L'image tient toujours entière dans sa colonne (preserveAspectRatio « meet »). */
 .affiche-image svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .affiche-texte { position: relative; z-index: 1; }
 

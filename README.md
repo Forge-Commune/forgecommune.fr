@@ -14,7 +14,7 @@ CSS, plus un petit script PHP pour le formulaire, sans étape de build).
 | `polices/` | Anybody et Familjen Grotesk, hébergées avec le site (licence SIL OFL) |
 | `.github/workflows/deploy.yml` | Envoi du site chez o2switch à chaque push sur `main` |
 | `.htaccess` | Réglages pour o2switch : cache, en-têtes de sécurité, fichiers cachés bloqués |
-| `favicon.svg` | Icône (enclume stylisée) |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Icône (enclume). Après un changement, augmenter `?v=` dans les pages |
 | `CNAME` | Domaine pour GitHub Pages, à supprimer après le passage chez o2switch |
 
 ## Voir le site en local
@@ -48,16 +48,10 @@ o2switch → Run workflow*.
 
 ## Passage chez o2switch
 
-- [x] DNS vers o2switch, enregistrements `A` et `AAAA` de GitHub supprimés
-- [ ] Boîte `contact@forgecommune.fr` créée (*Comptes de messagerie*)
-- [ ] PHP 8.1 ou plus (*Sélectionner une version de PHP*)
-- [ ] Compte FTP, secrets GitHub, premier envoi
-- [ ] Certificat : *Sécurité → Let's Encrypt SSL → Générer*, en décochant les
-      sous-domaines qui ne pointent pas vers l'hébergement
-- [ ] HTTPS forcé : retirer les `#` des quatre lignes au début de `.htaccess`,
-      dans le dépôt
-- [ ] Message d'essai reçu, indésirables compris
-- [ ] GitHub Pages désactivé (*Settings → Pages*) et `CNAME` supprimé
+- [x] DNS, compte FTP, premier envoi, certificat, HTTPS forcé
+- [ ] Message d'essai envoyé avec le formulaire et reçu, indésirables compris
+- [ ] GitHub Pages désactivé (*Settings → Pages*) et `CNAME` supprimé, une fois
+      le DNS propagé partout
 
 ## À compléter après la création de l'association
 
