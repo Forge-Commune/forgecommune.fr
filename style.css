@@ -230,6 +230,40 @@ h3 { margin: 0 0 8px; font-size: 1.15rem; }
 
 .contact { margin-top: 32px; }
 
+/* Appel à intérêt */
+.etapes-titre { margin: 40px 0 12px; }
+.etapes { margin: 0; padding-left: 22px; max-width: 720px; color: var(--muted); }
+.etapes li { margin-bottom: 8px; }
+.etapes strong { color: var(--text); }
+
+.form { max-width: 720px; display: grid; gap: 8px; }
+.form > label, .form legend { font-weight: 600; }
+.form > label:not(:first-child), .form fieldset, .form .actions { margin-top: 12px; }
+.form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.form legend { padding: 0; margin-bottom: 8px; }
+.form input[type="text"], .form select, .form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.form input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px; vertical-align: -3px; }
+.form :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.form-etat:empty { display: none; }
+button.btn { font: inherit; font-weight: 600; cursor: pointer; background-clip: padding-box; }
+button.btn-ghost { background: transparent; }
+[hidden] { display: none !important; }
+
 /* Pied de page */
 .site-footer {
   border-top: 1px solid var(--border);
