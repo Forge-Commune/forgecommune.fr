@@ -173,7 +173,7 @@ h3 { font-size: clamp(23px, 2.2vw, 32px); font-stretch: 110%; }
 .choix span { display: block; padding: 11px 18px 12px; font-weight: 700; box-shadow: inset 0 0 0 3px var(--encre); }
 .choix input:checked + span { background: var(--encre); color: var(--blanc); }
 .choix input:focus-visible + span { outline: 4px solid var(--blanc); outline-offset: 2px; }
-.manifester input[type="text"], .manifester select, .manifester textarea {
+.manifester input[type="text"], .manifester input[type="email"], .manifester select, .manifester textarea {
   width: 100%;
   min-height: 50px;
   padding: 12px 14px;
@@ -183,7 +183,8 @@ h3 { font-size: clamp(23px, 2.2vw, 32px); font-stretch: 110%; }
   color: var(--encre);
   font: inherit;
 }
-.manifester .bouton.second:hover { background: var(--encre); }
+.manifester .bouton:disabled { opacity: .6; cursor: wait; }
+.piege { position: absolute; left: -9999px; }
 .manifester .etat { font-weight: 700; }
 .manifester .etat:empty { display: none; }
 

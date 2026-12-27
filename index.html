@@ -37,7 +37,7 @@
 
     <section id="appel" class="bande appel">
       <h2>Il nous faut du monde.</h2>
-      <p class="intro">L’association n’existe pas encore. Les statuts sont à l’état de projet et peuvent changer : c’est le bon moment pour peser sur ce qu’elle deviendra.</p>
+      <p class="intro">L’association n’existe pas encore. <a href="https://github.com/Forge-Commune/Documents/blob/main/statuts/statuts.md">Les statuts</a> sont à l’état de projet et peuvent changer : c’est le bon moment pour peser sur ce qu’elle deviendra.</p>
       <ul class="roles">
           <li class="r-jaune">
             <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(200 265) scale(0.86 0.86)"><g transform="rotate(0)"><path fill="#ffffff" d="M-58 20h112l14 260H-70z"/><path fill="#ff4a26" d="M-92 210H92l40 900H-132z"/><path fill="#24123f" d="M-92 210H92l2 40H-94z"/></g><g transform="rotate(16)"><path fill="#24123f" d="M-24-190h48v310h-48z"/><path fill="#ff4a26" d="M-24-190h16v310h-16z"/><path fill="#ffffff" d="M-24-190L0-262l24 72z"/><path fill="#24123f" d="M-9-235L0-262l9 27z"/><path fill="#ffffff" d="M-66-52q0-14 14-14h70v132h-70q-14 0-14-14z"/><g fill="#ffffff" stroke="#24123f" stroke-width="6"><rect x="-62" y="-60" width="112" height="29" rx="14.5"/><rect x="-62" y="-29" width="112" height="29" rx="14.5"/><rect x="-62" y="2" width="112" height="29" rx="14.5"/><rect x="-62" y="33" width="112" height="29" rx="14.5"/></g><rect x="-74" y="-74" width="40" height="112" rx="20" transform="rotate(-14 -54 -20)" fill="#ffffff" stroke="#24123f" stroke-width="6"/></g></g></svg>
@@ -193,13 +193,17 @@
 
     <section id="participer" class="bande manifester">
       <h2>Manifestez-vous.</h2>
-      <p class="intro">Le formulaire prépare un courriel que vous relisez et envoyez depuis votre messagerie. Vous pouvez aussi écrire directement à <a href="mailto:contact@forgecommune.fr">contact@forgecommune.fr</a>.</p>
-      <form id="form-interet" action="mailto:contact@forgecommune.fr?subject=Appel%20%C3%A0%20int%C3%A9r%C3%AAt" method="post" enctype="text/plain">
+      <p class="intro">Quelques lignes suffisent, sans engagement. Vous pouvez aussi écrire directement à <a href="mailto:contact@forgecommune.fr">contact@forgecommune.fr</a>.</p>
+      <form id="form-interet" action="contact.php" method="post">
         <div>
           <label class="titre" for="f-nom">Votre nom</label>
           <input id="f-nom" name="nom" type="text" autocomplete="name" maxlength="100" required>
         </div>
         <div>
+          <label class="titre" for="f-courriel">Votre courriel</label>
+          <input id="f-courriel" name="courriel" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="large">
           <label class="titre" for="f-temps">Votre disponibilité</label>
           <select id="f-temps" name="temps">
             <option>À voir ensemble</option>
@@ -211,23 +215,25 @@
         <fieldset class="large">
           <legend>Vous souhaitez</legend>
           <div class="choix">
-            <label><input type="checkbox" name="role" value="Administrer"><span>Administrer</span></label>
-            <label><input type="checkbox" name="role" value="Contribuer"><span>Contribuer</span></label>
-            <label><input type="checkbox" name="role" value="Proposer un projet"><span>Proposer un projet</span></label>
-            <label><input type="checkbox" name="role" value="Financer"><span>Financer</span></label>
-            <label><input type="checkbox" name="role" value="Suivre le projet"><span>Suivre le projet</span></label>
+            <label><input type="checkbox" name="role[]" value="Administrer"><span>Administrer</span></label>
+            <label><input type="checkbox" name="role[]" value="Contribuer"><span>Contribuer</span></label>
+            <label><input type="checkbox" name="role[]" value="Proposer un projet"><span>Proposer un projet</span></label>
+            <label><input type="checkbox" name="role[]" value="Financer"><span>Financer</span></label>
+            <label><input type="checkbox" name="role[]" value="Suivre le projet"><span>Suivre le projet</span></label>
           </div>
         </fieldset>
         <div class="large">
           <label class="titre" for="f-message">Ce qui vous intéresse, ce que vous pourriez apporter</label>
-          <textarea id="f-message" name="message" rows="5" maxlength="1000" required></textarea>
+          <textarea id="f-message" name="message" rows="5" maxlength="3000" required></textarea>
+        </div>
+        <div class="piege" aria-hidden="true">
+          <label for="f-site">Ne pas remplir</label>
+          <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
         </div>
         <div class="large actions">
-          <button class="bouton" type="submit">Préparer mon courriel</button>
-          <button class="bouton second" type="button" id="form-copier" hidden>Copier le message</button>
+          <button class="bouton" type="submit">Envoyer</button>
         </div>
         <p id="form-etat" class="large etat" role="status"></p>
-        <textarea id="form-texte" class="large" rows="8" readonly hidden aria-label="Votre message à copier"></textarea>
         <p class="large">Vos réponses servent uniquement à vous recontacter au sujet de la création de Forge Commune. <a href="mentions-legales.html#donnees">Vos données et vos droits</a></p>
       </form>
     </section>
@@ -236,6 +242,7 @@
   <footer class="pied">
     <p>Forge Commune, 2026. Contenu sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a></p>
     <ul>
+      <li><a href="https://github.com/Forge-Commune/Documents">Statuts et documents</a></li>
       <li><a href="https://github.com/Forge-Commune">GitHub</a></li>
       <li><a href="mentions-legales.html">Mentions légales</a></li>
     </ul>

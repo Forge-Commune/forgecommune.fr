@@ -1,12 +1,13 @@
 # forgecommune.fr
 
 Site internet de Forge Commune : une page de présentation statique (HTML +
-CSS, sans dépendance ni étape de build).
+CSS, plus un petit script PHP pour le formulaire, sans étape de build).
 
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Page d'accueil : mission, fonctionnement, projets, principes, participer |
-| `appel.js` | Formulaire de l'appel à intérêt : prépare un courriel, n'envoie rien au site |
+| `appel.js` | Formulaire de l'appel à intérêt : envoi sans quitter la page |
+| `contact.php` | Reçoit le formulaire et l'envoie à `contact@forgecommune.fr` (PHP 8.1 ou plus) |
 | `partage.png` | Image affichée quand le lien est partagé (1200 × 630) |
 | `mentions-legales.html` | Mentions légales (à compléter une fois l'association déclarée) |
 | `style.css` | Styles : une affiche en quatre couleurs, la même palette de jour comme de nuit |
@@ -18,7 +19,7 @@ CSS, sans dépendance ni étape de build).
 ## Voir le site en local
 
 ```sh
-python3 -m http.server 8000
+php -S localhost:8000
 # puis ouvrir http://localhost:8000
 ```
 
@@ -39,11 +40,14 @@ Le site est aujourd'hui servi par GitHub Pages. Pour le déplacer :
    SSL → Générer*.
 5. Quand `https://forgecommune.fr` répond, forcer HTTPS en suivant le
    [guide d'o2switch](https://faq.o2switch.fr/guides/webmastering/forcer-https/).
-6. Désactiver GitHub Pages dans *Settings → Pages* et supprimer `CNAME`.
+6. Vérifier que le domaine utilise PHP 8.1 ou plus, puis envoyer un message
+   d'essai avec le formulaire. Il ne fonctionne pas sur GitHub Pages, qui
+   n'exécute pas de PHP.
+7. Désactiver GitHub Pages dans *Settings → Pages* et supprimer `CNAME`.
 
 ## À compléter
 
 - [ ] Adresse `contact@forgecommune.fr` : à créer
 - [ ] Mentions légales : responsable du site, siège, RNA, SIREN, directeur de publication
-- [ ] Lien vers les statuts : à remettre dans le pied de page quand le dépôt
-      `Documents` sera public
+- [ ] Rendre le dépôt `Documents` public avant la mise en ligne : le site y
+      renvoie pour les statuts
