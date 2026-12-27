@@ -25,25 +25,33 @@ php -S localhost:8000
 
 ## Mise en ligne chez o2switch
 
-Le site est aujourd'hui servi par GitHub Pages. Pour le déplacer :
+Le site est encore servi par GitHub Pages. Tout se fait dans cPanel.
 
-1. Dans cPanel, ajouter `forgecommune.fr` aux domaines s'il n'y est pas, et
-   noter sa « Racine du document ».
-2. Y déposer le contenu du dépôt (télécharger le ZIP depuis GitHub, puis
-   l'envoyer avec le gestionnaire de fichiers). Vérifier que `.htaccess`, un
-   fichier caché, est bien là.
-3. Dans la zone DNS du domaine, remplacer les quatre adresses `A` de
-   `forgecommune.fr` (185.199.108.153 à 185.199.111.153, GitHub) par
-   l'adresse IP de l'hébergement. **Ne pas toucher aux lignes `MX` et `mail`**,
-   qui servent au courriel. Vérifier aussi `www`.
-4. Une fois le DNS à jour, créer le certificat : *Sécurité → Let's Encrypt
-   SSL → Générer*.
-5. Quand `https://forgecommune.fr` répond, forcer HTTPS en suivant le
-   [guide d'o2switch](https://faq.o2switch.fr/guides/webmastering/forcer-https/).
-6. Vérifier que le domaine utilise PHP 8.1 ou plus, puis envoyer un message
-   d'essai avec le formulaire. Il ne fonctionne pas sur GitHub Pages, qui
-   n'exécute pas de PHP.
-7. Désactiver GitHub Pages dans *Settings → Pages* et supprimer `CNAME`.
+1. **Adresse de contact** : *Comptes de messagerie*, créer
+   `contact@forgecommune.fr`.
+2. **Dossier du site** : *Domaines configurés*, noter la racine des documents
+   de `forgecommune.fr`. Ajouter le domaine s'il n'y est pas.
+3. **PHP** : *Sélectionner une version de PHP*, 8.1 ou plus.
+4. **Fichiers** : *Gestionnaire de fichiers*, déposer dans ce dossier tout le
+   dépôt sauf `CNAME` et `README.md`. Afficher les fichiers cachés pour
+   vérifier que `.htaccess` est là.
+5. **DNS** : *Zone Editor → Gérer*, pour `forgecommune.fr` :
+   - garder **un seul** enregistrement `A`, avec l'adresse IP de
+     l'hébergement, et supprimer les autres (185.199.108.153 à
+     185.199.111.153, GitHub) ;
+   - supprimer les quatre `AAAA` (2606:50c0:…, GitHub), sinon une partie des
+     visiteurs reste sur l'ancien site ;
+   - **ne pas toucher** à `MX`, `mail`, `TXT` (courriel), ni à `www`, qui suit
+     le domaine.
+6. **HTTPS** : attendre jusqu'à 4 heures que le DNS se propage, puis
+   *Sécurité → Let's Encrypt SSL → Générer*. Décocher les sous-domaines qui ne
+   pointent pas vers l'hébergement.
+7. **Forcer HTTPS** : quand `https://forgecommune.fr` répond, retirer les `#`
+   devant les quatre lignes prévues au début de `.htaccess`.
+8. **Essai** : envoyer un message avec le formulaire, vérifier sa réception,
+   y compris dans les indésirables, et y répondre.
+9. **Ménage** : désactiver GitHub Pages dans *Settings → Pages* et supprimer
+   `CNAME`.
 
 ## À compléter
 
