@@ -1,0 +1,22 @@
+Options -Indexes
+AddDefaultCharset UTF-8
+
+# Fichiers cachés inaccessibles, sauf .well-known (certificat Let's Encrypt)
+RedirectMatch 404 "/\.(?!well-known/)"
+RedirectMatch 404 "^/(README\.md|CNAME)$"
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.(html|css|js|svg|png)$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
+</IfModule>
