@@ -1,0 +1,55 @@
+name: Déployer sur o2switch
+
+# Envoie le site par FTPS à chaque push sur main.
+#
+# Secrets attendus (Settings → Secrets and variables → Actions) :
+#   FTP_HOST, FTP_USERNAME, FTP_PASSWORD   compte FTP cPanel limité au dossier du site
+# Variable facultative :
+#   FTP_SERVER_DIR   dossier distant, par défaut celui du compte FTP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SECRETS_PRESENTS: ${{ secrets.FTP_HOST != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Vérifier le script PHP
+        run: php -l contact.php
+
+      # Seuls les fichiers du site partent : ni README, ni CNAME, ni .github.
+      - name: Rassembler le site
+        run: |
+          mkdir dist
+          cp -r .htaccess ./*.html ./*.css ./*.js ./*.php ./*.svg ./*.png polices dist/
+          find dist -type f | sort
+
+      - name: Secrets manquants
+        if: env.SECRETS_PRESENTS != 'true'
+        run: echo "::warning title=Site non envoyé::Ajoutez FTP_HOST, FTP_USERNAME et FTP_PASSWORD dans Settings → Secrets and variables → Actions."
+
+      # L'action garde un fichier d'état sur le serveur : elle n'envoie que ce
+      # qui change et ne supprime que ce qu'elle a envoyé.
+      - name: Envoi FTPS
+        if: env.SECRETS_PRESENTS == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}

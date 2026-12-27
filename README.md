@@ -12,6 +12,7 @@ CSS, plus un petit script PHP pour le formulaire, sans étape de build).
 | `mentions-legales.html` | Mentions légales (à compléter une fois l'association déclarée) |
 | `style.css` | Styles : une affiche en quatre couleurs, la même palette de jour comme de nuit |
 | `polices/` | Anybody et Familjen Grotesk, hébergées avec le site (licence SIL OFL) |
+| `.github/workflows/deploy.yml` | Envoi du site chez o2switch à chaque push sur `main` |
 | `.htaccess` | Réglages pour o2switch : cache, en-têtes de sécurité, fichiers cachés bloqués |
 | `favicon.svg` | Icône (enclume stylisée) |
 | `CNAME` | Domaine pour GitHub Pages, à supprimer après le passage chez o2switch |
@@ -23,31 +24,41 @@ php -S localhost:8000
 # puis ouvrir http://localhost:8000
 ```
 
-## Mise en ligne chez o2switch
+## Déploiement
 
-Le site est aujourd'hui servi par GitHub Pages. Pour le déplacer :
+Chaque push sur `main` envoie le site chez o2switch par FTPS
+(`.github/workflows/deploy.yml`). Seuls les fichiers modifiés partent. Ne rien
+modifier directement sur le serveur : le prochain envoi pourrait l'écraser.
 
-1. Dans cPanel, ajouter `forgecommune.fr` aux domaines s'il n'y est pas, et
-   noter sa « Racine du document ».
-2. Y déposer le contenu du dépôt (télécharger le ZIP depuis GitHub, puis
-   l'envoyer avec le gestionnaire de fichiers). Vérifier que `.htaccess`, un
-   fichier caché, est bien là.
-3. Dans la zone DNS du domaine, remplacer les quatre adresses `A` de
-   `forgecommune.fr` (185.199.108.153 à 185.199.111.153, GitHub) par
-   l'adresse IP de l'hébergement. **Ne pas toucher aux lignes `MX` et `mail`**,
-   qui servent au courriel. Vérifier aussi `www`.
-4. Une fois le DNS à jour, créer le certificat : *Sécurité → Let's Encrypt
-   SSL → Générer*.
-5. Quand `https://forgecommune.fr` répond, forcer HTTPS en suivant le
-   [guide d'o2switch](https://faq.o2switch.fr/guides/webmastering/forcer-https/).
-6. Vérifier que le domaine utilise PHP 8.1 ou plus, puis envoyer un message
-   d'essai avec le formulaire. Il ne fonctionne pas sur GitHub Pages, qui
-   n'exécute pas de PHP.
-7. Désactiver GitHub Pages dans *Settings → Pages* et supprimer `CNAME`.
+Secrets, dans *Settings → Secrets and variables → Actions* :
 
-## À compléter
+| Nom | Valeur |
+|---|---|
+| `FTP_HOST` | Le serveur FTP indiqué par cPanel, ou `ftp.forgecommune.fr` |
+| `FTP_USERNAME` | L'identifiant complet, par exemple `deploy@forgecommune.fr` |
+| `FTP_PASSWORD` | Son mot de passe |
 
-- [ ] Adresse `contact@forgecommune.fr` : à créer
-- [ ] Mentions légales : responsable du site, siège, RNA, SIREN, directeur de publication
-- [ ] Rendre le dépôt `Documents` public avant la mise en ligne : le site y
-      renvoie pour les statuts
+Le compte se crée dans cPanel, *Comptes FTP*. Son répertoire doit être
+**exactement** la racine des documents de `forgecommune.fr` : cPanel propose
+par défaut un sous-dossier, à corriger.
+
+Sans ces secrets, le site n'est pas envoyé et la tâche affiche un
+avertissement. Une fois ajoutés, relancer dans *Actions → Déployer sur
+o2switch → Run workflow*.
+
+## Passage chez o2switch
+
+- [x] DNS vers o2switch, enregistrements `A` et `AAAA` de GitHub supprimés
+- [ ] Boîte `contact@forgecommune.fr` créée (*Comptes de messagerie*)
+- [ ] PHP 8.1 ou plus (*Sélectionner une version de PHP*)
+- [ ] Compte FTP, secrets GitHub, premier envoi
+- [ ] Certificat : *Sécurité → Let's Encrypt SSL → Générer*, en décochant les
+      sous-domaines qui ne pointent pas vers l'hébergement
+- [ ] HTTPS forcé : retirer les `#` des quatre lignes au début de `.htaccess`,
+      dans le dépôt
+- [ ] Message d'essai reçu, indésirables compris
+- [ ] GitHub Pages désactivé (*Settings → Pages*) et `CNAME` supprimé
+
+## À compléter après la création de l'association
+
+- [ ] Mentions légales : siège, RNA, SIREN, directeur de publication
