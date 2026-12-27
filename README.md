@@ -10,7 +10,7 @@ CSS, plus un petit script PHP pour le formulaire, sans étape de build).
 | `contact.php` | Reçoit le formulaire et l'envoie à `contact@forgecommune.fr` (PHP 8.1 ou plus) |
 | `partage.png` | Image affichée quand le lien est partagé (1200 × 630) |
 | `mentions-legales.html` | Mentions légales (à compléter une fois l'association déclarée) |
-| `style.css` | Styles : une affiche en quatre couleurs, la même palette de jour comme de nuit |
+| `style.css` | Styles : une affiche constructiviste (rouge, noir, ocre, papier), la même palette de jour comme de nuit |
 | `polices/` | Anybody et Familjen Grotesk, hébergées avec le site (licence SIL OFL) |
 | `.htaccess` | Réglages pour o2switch : cache, en-têtes de sécurité, fichiers cachés bloqués |
 | `favicon.svg` | Icône (enclume stylisée) |
