@@ -1,8 +1,8 @@
-# Forcer HTTPS : retirer les # des quatre lignes une fois le certificat créé
-# RewriteEngine On
-# RewriteCond %{HTTP:X-Forwarded-Proto} !https
-# RewriteCond %{HTTPS} !on
-# RewriteRule ^(.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Forcer HTTPS
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 Options -Indexes
 AddDefaultCharset UTF-8
@@ -22,7 +22,7 @@ RedirectMatch 404 "^/(README\.md|CNAME)$"
   <FilesMatch "\.woff2$">
     Header set Cache-Control "public, max-age=31536000"
   </FilesMatch>
-  <FilesMatch "\.(html|css|js|svg|png)$">
+  <FilesMatch "\.(html|css|js|svg|png|ico)$">
     Header set Cache-Control "public, max-age=600"
   </FilesMatch>
 </IfModule>

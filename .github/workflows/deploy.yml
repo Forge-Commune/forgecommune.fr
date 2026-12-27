@@ -34,7 +34,7 @@ jobs:
       - name: Rassembler le site
         run: |
           mkdir dist
-          cp -r .htaccess ./*.html ./*.css ./*.js ./*.php ./*.svg ./*.png polices dist/
+          cp -r .htaccess ./*.html ./*.css ./*.js ./*.php ./*.svg ./*.png ./*.ico polices dist/
           find dist -type f | sort
 
       - name: Secrets manquants
